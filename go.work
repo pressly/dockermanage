@@ -1,0 +1,12 @@
+go 1.27.0
+
+// Work on the library and the command together. Both modules are released in lockstep with the
+// same version; see scripts/release.sh.
+use (
+	.
+	./cmd/dockermanage
+)
+
+// Until v0.1.0 is published, the command's requirement on the library cannot be downloaded.
+// scripts/release.sh drops this line when it releases v0.1.0.
+replace github.com/pressly/dockermanage v0.1.0 => ./

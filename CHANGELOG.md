@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- First release. The code comes from `github.com/pressly/goose/v3/pkg/dockermanage`, with a new API
+- `Manager` and `Container` to start, wait for, run commands in, stop, and remove containers
+- Cleanup that removes only the containers of the same `Manager`, with their anonymous volumes
+- `postgres` package that starts PostgreSQL and waits until it accepts connections
+- `dockermanage` command to list and remove containers left behind after a crash. It is a separate module (`github.com/pressly/dockermanage/cmd/dockermanage`) and requires Go 1.27

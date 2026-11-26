@@ -1,0 +1,4 @@
+coverage.out
+*.test
+/dockermanage
+/cmd/dockermanage/dockermanage

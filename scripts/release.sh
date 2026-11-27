@@ -39,6 +39,13 @@ done
 if [ -n "$(git status --porcelain -- . ':!CHANGELOG.md')" ]; then
 	fail "commit or stash your changes first (only CHANGELOG.md may change)"
 fi
+# Release only a commit that passed CI, because the release commit itself skips CI.
+command -v gh >/dev/null || fail "the GitHub CLI (gh) is required to check CI"
+HEAD_SHA="$(git rev-parse HEAD)"
+CI_RESULT="$(gh run list --repo pressly/dockermanage --workflow CI --commit "${HEAD_SHA}" --limit 1 \
+	--json status,conclusion --jq 'if length == 0 then "no CI run" else .[0] | "\(.status) \(.conclusion)" end')"
+[ "${CI_RESULT}" = "completed success" ] ||
+	fail "CI has not passed for ${HEAD_SHA:0:7} (${CI_RESULT}); push the commit and wait for CI"
 grep -q "^## \[${VERSION}\]" CHANGELOG.md || fail "CHANGELOG.md has no \"## [${VERSION}]\" section"
 
 # Pin the command to the library version that it is released with.

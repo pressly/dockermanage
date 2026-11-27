@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [v0.1.1] - 2026-11-27
+
 ### Fixed
 
 - Update Go dependencies, including the OpenTelemetry modules that the Docker client uses (v1.47.0), for a security fix in `go.opentelemetry.io/otel/trace`
@@ -20,5 +22,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - `postgres` package that starts PostgreSQL and waits until it accepts connections
 - `dockermanage` command to list and remove containers left behind after a crash. It is a separate module (`github.com/pressly/dockermanage/cmd/dockermanage`) and requires Go 1.27
 
-[Unreleased]: https://github.com/pressly/dockermanage/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/pressly/dockermanage/compare/v0.1.1...HEAD
+[v0.1.1]: https://github.com/pressly/dockermanage/compare/v0.1.0...v0.1.1
 [v0.1.0]: https://github.com/pressly/dockermanage/releases/tag/v0.1.0

@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 
-- Update the OpenTelemetry modules that the Docker client uses to v1.47.0, for a security fix in `go.opentelemetry.io/otel/trace`
+- Update Go dependencies, including the OpenTelemetry modules that the Docker client uses (v1.47.0), for a security fix in `go.opentelemetry.io/otel/trace`
 
 ## [v0.1.0] - 2026-11-27
 

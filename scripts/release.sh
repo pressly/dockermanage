@@ -47,7 +47,9 @@ grep -q "^## \[${VERSION}\]" CHANGELOG.md || fail "CHANGELOG.md has no \"## [${V
 go work edit -dropreplace="${LIBRARY_MODULE}@${VERSION}"
 
 git add CHANGELOG.md go.work "${COMMAND_DIR}/go.mod"
-git commit -m "chore: release ${VERSION}"
+# Skip CI on the release commit: CI would fetch the new version before the module proxy and the
+# checksum database have it, fail, and can leave a cached "not found" for that version.
+git commit -m "chore: release ${VERSION} [skip ci]"
 git tag "${LIBRARY_TAG}"
 git tag "${COMMAND_TAG}"
 

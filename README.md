@@ -1,5 +1,8 @@
 # dockermanage
 
+[![CI](https://github.com/pressly/dockermanage/actions/workflows/ci.yaml/badge.svg)](https://github.com/pressly/dockermanage/actions/workflows/ci.yaml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/pressly/dockermanage.svg)](https://pkg.go.dev/github.com/pressly/dockermanage)
+
 Start, wait for, and clean up Docker containers from Go.
 
 dockermanage is a thin, opinionated layer over the official Docker client. It does not depend on the `testing` package, so you can use it in tools, local development setups, and services, as well as in tests.
@@ -37,6 +40,7 @@ addr, err := c.Addr(6379) // for example, "127.0.0.1:54321"
 
 ## Docs
 
+- [API reference](https://pkg.go.dev/github.com/pressly/dockermanage)
 - [Containers](docs/containers.md)
 - [PostgreSQL](docs/postgres.md)
 - [Cleanup command](docs/cli.md)

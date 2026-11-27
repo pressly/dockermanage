@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [v0.1.0] - 2026-11-27
+
 ### Added
 
 - First release. The code comes from `github.com/pressly/goose/v3/pkg/dockermanage`, with a new API
@@ -13,3 +15,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Cleanup that removes only the containers of the same `Manager`, with their anonymous volumes
 - `postgres` package that starts PostgreSQL and waits until it accepts connections
 - `dockermanage` command to list and remove containers left behind after a crash. It is a separate module (`github.com/pressly/dockermanage/cmd/dockermanage`) and requires Go 1.27
+
+[Unreleased]: https://github.com/pressly/dockermanage/compare/v0.1.0...HEAD
+[v0.1.0]: https://github.com/pressly/dockermanage/releases/tag/v0.1.0

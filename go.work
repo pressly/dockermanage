@@ -6,7 +6,3 @@ use (
 	.
 	./cmd/dockermanage
 )
-
-// Until v0.1.0 is published, the command's requirement on the library cannot be downloaded.
-// scripts/release.sh drops this line when it releases v0.1.0.
-replace github.com/pressly/dockermanage v0.1.0 => ./

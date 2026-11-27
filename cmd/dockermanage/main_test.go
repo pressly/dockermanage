@@ -120,9 +120,12 @@ func TestRemoveStopsWhenInterrupted(t *testing.T) {
 		case strings.HasSuffix(request.URL.Path, "/containers/json"):
 			_, _ = writer.Write([]byte(`[{"Id":"aaaaaaaaaaaaaaaa"},{"Id":"bbbbbbbbbbbbbbbb"},{"Id":"cccccccccccccccc"}]`))
 		case request.Method == http.MethodDelete:
-			// The interrupt arrives while the second container is removed.
+			// The interrupt arrives while the second container is removed. Do not answer until the
+			// client gives up, so that the removal does not finish first.
 			if removeCalls.Add(1) == 2 {
 				cancel(interrupted)
+				<-request.Context().Done()
+				return
 			}
 			writer.WriteHeader(http.StatusNoContent)
 		default:

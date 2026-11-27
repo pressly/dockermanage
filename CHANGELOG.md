@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [v0.2.0] - 2026-11-27
+
 ### Added
 
 - `Healthy` readiness check, which waits until the `HEALTHCHECK` of the image reports the container as healthy
@@ -26,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - `postgres` package that starts PostgreSQL and waits until it accepts connections
 - `dockermanage` command to list and remove containers left behind after a crash. It is a separate module (`github.com/pressly/dockermanage/cmd/dockermanage`) and requires Go 1.27
 
-[Unreleased]: https://github.com/pressly/dockermanage/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/pressly/dockermanage/compare/v0.2.0...HEAD
+[v0.2.0]: https://github.com/pressly/dockermanage/compare/v0.1.1...v0.2.0
 [v0.1.1]: https://github.com/pressly/dockermanage/compare/v0.1.0...v0.1.1
 [v0.1.0]: https://github.com/pressly/dockermanage/releases/tag/v0.1.0

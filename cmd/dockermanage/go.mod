@@ -6,7 +6,7 @@ require (
 	github.com/moby/moby/api v1.57.0
 	github.com/moby/moby/client v0.6.3
 	github.com/pressly/cli v0.8.0
-	github.com/pressly/dockermanage v0.1.1
+	github.com/pressly/dockermanage v0.2.0
 	github.com/stretchr/testify v1.12.1
 )
 

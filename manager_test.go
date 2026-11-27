@@ -413,3 +413,13 @@ func TestWaitReadyReportsExitedContainer(t *testing.T) {
 	require.Less(t, time.Since(started), 20*time.Second)
 	require.ErrorContains(t, err, "last log lines")
 }
+
+func TestHealthyWithoutHealthCheck(t *testing.T) {
+	t.Parallel()
+
+	container := startIdle(t, newManager(t))
+	started := time.Now()
+	err := container.WaitReady(t.Context(), dockermanage.Healthy)
+	require.ErrorContains(t, err, "container has no health check")
+	require.Less(t, time.Since(started), 5*time.Second)
+}

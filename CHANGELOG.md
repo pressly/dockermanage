@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `Healthy` readiness check, which waits until the `HEALTHCHECK` of the image reports the container as healthy
+
 ## [v0.1.1] - 2026-11-27
 
 ### Fixed

@@ -10,6 +10,7 @@ import (
 	"net"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/containerd/errdefs"
@@ -71,7 +72,7 @@ func (c *Container) Labels() map[string]string {
 }
 
 // WaitReady calls readiness until it returns nil or ctx is done. If ctx has no deadline, WaitReady
-// gives up after 30s.
+// gives up after 30s. For an image that defines a HEALTHCHECK, use [Healthy] as readiness.
 //
 // If the container exits while WaitReady waits, WaitReady cancels the running check and returns at
 // once. The error has the exit code and the last lines of the container log. A timeout error also
@@ -124,6 +125,9 @@ func (c *Container) WaitReady(ctx context.Context, readiness ReadinessFunc, opti
 			c.manager.logger.DebugContext(ctx, "docker container ready", slog.String("container_id", c.id))
 			return nil
 		}
+		if stopErr, ok := errors.AsType[*stopWaitError](readinessErr); ok {
+			return fmt.Errorf("container %s did not become ready: %w", c.id, stopErr.cause)
+		}
 		// A check that ends because the context ended only repeats the context error. Keep the last
 		// error that says why the container is not ready.
 		if waitCtx.Err() == nil || !isContextError(readinessErr) {
@@ -138,6 +142,39 @@ func (c *Container) WaitReady(ctx context.Context, readiness ReadinessFunc, opti
 		}
 	}
 }
+
+// Healthy is a [ReadinessFunc] that waits until Docker reports the container as healthy. Use it
+// with images that define a HEALTHCHECK. If the container has no health check, [Container.WaitReady]
+// returns an error at once.
+func Healthy(ctx context.Context, c *Container) error {
+	inspectResult, err := c.manager.dockerClient.ContainerInspect(ctx, c.id, client.ContainerInspectOptions{})
+	if err != nil {
+		return fmt.Errorf("inspect container: %w", err)
+	}
+	state := inspectResult.Container.State
+	if state == nil || state.Health == nil {
+		return &stopWaitError{cause: errors.New("container has no health check")}
+	}
+	if state.Health.Status == container.Healthy {
+		return nil
+	}
+	err = fmt.Errorf("health status is %s", state.Health.Status)
+	if healthLog := state.Health.Log; len(healthLog) > 0 && healthLog[len(healthLog)-1] != nil {
+		if output := strings.TrimSpace(healthLog[len(healthLog)-1].Output); output != "" {
+			err = fmt.Errorf("%w: %s", err, output)
+		}
+	}
+	return err
+}
+
+// stopWaitError makes [Container.WaitReady] return at once, because checking again cannot succeed.
+type stopWaitError struct {
+	cause error
+}
+
+func (e *stopWaitError) Error() string { return e.cause.Error() }
+
+func (e *stopWaitError) Unwrap() error { return e.cause }
 
 // containerExitedError is the cause of the wait context when the container exits.
 type containerExitedError struct {

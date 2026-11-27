@@ -48,6 +48,7 @@ err := c.WaitReady(ctx, func(ctx context.Context, c *dockermanage.Container) err
 ```
 
 - `WaitReady` calls your check until it returns nil, every 500ms (`WithPollInterval`). It stops at the `ctx` deadline, or after 30s if `ctx` has none. If the container exits, it stops at once. The error has the exit code and the last lines of the container log.
+- For an image that defines a `HEALTHCHECK`, use `c.WaitReady(ctx, dockermanage.Healthy)`. It waits until Docker reports the container as healthy, and fails at once if the container has no health check.
 - `Exec(ctx, cmd, options...)` runs a command in the container. Use `WithStdout`, `WithStderr`, and `WithEnv`. A non-zero exit code is in the result, not an error.
 - `Stop` stops the container. `Remove` removes it and its anonymous volumes, and is safe to call more than once.
 
